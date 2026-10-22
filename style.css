@@ -1914,6 +1914,37 @@ a.works-card:focus-visible .works-go {
   background: #ffffff;
 }
 
+/* Spotlight cards: a soft light follows the pointer across the page.
+   Where it passes near a card, the card's border lights up and its face
+   gets a faint wash, in the site gradient's colour at that point of the
+   screen (coral on the left, violet, blue on the right). script.js sets
+   --mx / --my (the pointer, relative to each card) and --glow ("r g b"). */
+[data-glow] {
+  --mx: -999px;
+  --my: -999px;
+  --glow: 151 120 253;
+  position: relative;
+  border: 1px solid rgba(101, 62, 155, 0.1);
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgb(var(--glow) / 0.12), transparent 70%),
+    #ffffff;
+}
+
+[data-glow]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: radial-gradient(200px circle at calc(var(--mx) + 1px) calc(var(--my) + 1px), rgb(var(--glow)), transparent 70%);
+  /* keep only the ring: the full box minus its content box */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 .offer-icon {
   width: 40px;
   height: 40px;

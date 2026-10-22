@@ -1019,6 +1019,58 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
+  // 2e. SPOTLIGHT CARDS: [data-glow] borders light up near the pointer (or a
+  //     finger on touch screens), coloured by where it is across the screen
+  // =========================================================================
+  const glowCards = Array.from(document.querySelectorAll('[data-glow]'));
+
+  if (glowCards.length) {
+    const GLOW_STOPS = [[245, 138, 131], [151, 120, 253], [82, 164, 251]]; // coral, violet, blue
+    const glowAt = (t) => {
+      const [a, b, local] = t < 0.55 ? [0, 1, t / 0.55] : [1, 2, (t - 0.55) / 0.45];
+      return GLOW_STOPS[a].map((v, i) => Math.round(v + (GLOW_STOPS[b][i] - v) * local)).join(' ');
+    };
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let glowQueued = false;
+    let glowNear = false;
+
+    const paintGlow = () => {
+      glowQueued = false;
+      const color = glowAt(clamp01(pointerX / window.innerWidth));
+      const rects = glowCards.map((card) => card.getBoundingClientRect()); // read all, then write
+      glowCards.forEach((card, i) => {
+        card.style.setProperty('--mx', `${Math.round(pointerX - rects[i].left)}px`);
+        card.style.setProperty('--my', `${Math.round(pointerY - rects[i].top)}px`);
+        card.style.setProperty('--glow', color);
+      });
+    };
+    const queueGlow = () => {
+      if (!glowNear || glowQueued) return;
+      glowQueued = true;
+      requestAnimationFrame(paintGlow);
+    };
+    const followPointer = (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      queueGlow();
+    };
+
+    // only do the work while the cards are on screen
+    const glowWatch = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { entry.target.glowSeen = entry.isIntersecting; });
+      glowNear = glowCards.some((card) => card.glowSeen);
+      if (glowNear) queueGlow();
+    });
+    glowCards.forEach((card) => glowWatch.observe(card));
+
+    document.addEventListener('pointermove', followPointer, { passive: true });
+    document.addEventListener('pointerdown', followPointer, { passive: true });
+    // the cards move under a still pointer while scrolling
+    window.addEventListener('scroll', queueGlow, { passive: true });
+  }
+
+  // =========================================================================
   // 3. STATS COUNT UP (once, when they first come into view)
   // =========================================================================
   const statValues = Array.from(document.querySelectorAll('.about-stats dd'));
