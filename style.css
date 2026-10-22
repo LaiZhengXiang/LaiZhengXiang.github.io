@@ -1477,6 +1477,13 @@ a.works-card:focus-visible .works-go {
   object-fit: cover;
 }
 
+/* a browser screenshot with a scrollbar along the bottom: let the card
+   clip that strip off */
+.works-face > .works-shot--trim {
+  height: 103%;
+  object-position: 50% 0;
+}
+
 /* a screenshot from a light console (e.g. NetBeans' output window) */
 .works-face > .works-shot--light {
   background: #ffffff;
