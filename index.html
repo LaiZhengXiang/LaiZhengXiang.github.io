@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zheng Xiang — Web Developer</title>
+  <meta name="description" content="Portfolio of Zheng Xiang, a web developer and software engineering student based in Malaysia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Pinned header: fades in during the hero (script.js), then stays on
+       top of the rest of the page -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="stage-wordmark" aria-label="Zheng Xiang, back to top">Zheng<br>Xiang</a>
+    <!-- Glass pill: the violet highlight slides to the section you are in (script.js) -->
+    <!-- Shows about five links and glides to keep the current one centred;
+         the faded edges and arrows mean there is more. Hover (or keyboard
+         focus) opens it to every section. -->
+    <nav class="glass-nav" id="glassNav" aria-label="Sections">
+      <div class="glass-nav-window">
+        <div class="glass-nav-scroller">
+          <div class="glass-nav-track">
+            <span class="glass-nav-pill" aria-hidden="true"></span>
+            <a href="#about">About me</a>
+            <a href="#journey">Journey</a>
+            <a href="#skills">Skills</a>
+            <a href="#portfolio">Works</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#business">For business</a>
+            <a href="#inventory">Off the clock</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <span class="glass-nav-more glass-nav-more--left" aria-hidden="true">&lsaquo;</span>
+        <span class="glass-nav-more glass-nav-more--right" aria-hidden="true">&rsaquo;</span>
+      </div>
+    </nav>
+    <a href="#contact" class="btn-call">Let's talk</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ================================================================
+         HERO — sticky scroll scene.
+         Scrolling through .hero-scroll shrinks the framed page, grows the
+         name, and morphs it into the drawn signature (see script.js).
+         ================================================================ -->
+    <section class="hero-scroll" id="heroScroll" aria-label="Introduction">
+      <div class="hero-stage">
+
+        <!-- Near-black backdrop that fades in as the frame shrinks (--dark) -->
+        <div class="stage-dark" aria-hidden="true"></div>
+
+        <!-- Background: flowing lines behind the frame. Hidden at the top;
+             script.js fades the layer in as you scroll. -->
+        <div class="stage-bg" id="stageBg" aria-hidden="true">
+          <!-- Flowing lines: a short streak travels along each curve, then fades -->
+          <svg class="flow-lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+            <path pathLength="1" d="M-50 260 C 150 200, 250 60, 420 20"/>
+            <path pathLength="1" d="M-40 660 C 120 560, 170 420, 330 380"/>
+            <path pathLength="1" d="M1150 -20 C 1250 120, 1400 190, 1650 150"/>
+            <path pathLength="1" d="M1380 250 C 1480 420, 1430 580, 1650 700"/>
+            <path pathLength="1" d="M-30 980 C 200 860, 380 930, 540 820"/>
+            <path pathLength="1" d="M1080 1040 C 1250 900, 1420 970, 1640 860"/>
+            <path pathLength="1" d="M180 560 C 520 430, 1080 680, 1420 470"/>
+            <path pathLength="1" d="M600 -30 C 650 120, 820 200, 980 140"/>
+            <path pathLength="1" d="M-40 420 C 160 470, 300 520, 520 470"/>
+            <path pathLength="1" d="M1650 420 C 1450 380, 1300 300, 1180 360"/>
+            <path pathLength="1" d="M500 1040 C 620 900, 840 880, 1000 960"/>
+            <path pathLength="1" d="M1650 980 C 1500 820, 1380 760, 1500 620"/>
+          </svg>
+        </div>
+
+        <div class="hero-frame" id="heroFrame">
+          <!-- Two rows of words drifting behind you (top right-to-left,
+               bottom left-to-right): they sit between the frame's background
+               and the cut-out photo. As you scroll, every letter but the
+               gradient Z / X fades away, and those gather into the name
+               (script.js). -->
+          <div class="word-rows" aria-hidden="true">
+            <div class="word-row word-row--z">
+              <div class="word-track">
+                <span class="word"><span class="key">Z</span><span class="wr">EALOUS</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">EST</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">ENITH</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">ERO TO ONE</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">EALOUS</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">EST</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">ENITH</span></span>
+                <span class="word"><span class="key">Z</span><span class="wr">ERO TO ONE</span></span>
+              </div>
+            </div>
+            <div class="word-row word-row--x word-row--reverse">
+              <div class="word-track">
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">PLORER</span></span>
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">PERIENCE</span></span>
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">ECUTE</span></span>
+                <span class="word"><span class="wr">NE</span><span class="key">X</span><span class="wr">T</span></span>
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">PLORER</span></span>
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">PERIENCE</span></span>
+                <span class="word"><span class="wr">E</span><span class="key">X</span><span class="wr">ECUTE</span></span>
+                <span class="word"><span class="wr">NE</span><span class="key">X</span><span class="wr">T</span></span>
+              </div>
+            </div>
+          </div>
+          <img class="hero-photo" src="assets/portrait-cutout.png" alt="Portrait of Zheng Xiang" width="466" height="600">
+
+          <header class="frame-nav">
+            <a href="#top" class="brand">&copy; Zheng Xiang</a>
+            <nav class="frame-links" aria-label="Main navigation">
+              <a href="#about">About me</a>
+              <a href="#journey">Journey</a>
+              <a href="#skills">Skills</a>
+              <a href="#portfolio">Works</a>
+            </nav>
+            <a href="#business" class="frame-call">Need a website?</a>
+          </header>
+
+          <ul class="frame-socials" aria-label="Social profiles">
+            <li>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span class="sr-only">GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                <span class="sr-only">LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="js-copy-email">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m2.5 6 9.5 7.5L21.5 6"/></svg>
+                <span class="sr-only">Email</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="frame-role">
+            <p class="frame-status"><span class="status-dot" aria-hidden="true"></span>Available for work</p>
+            <p>Web Developer<br>Software Engineer</p>
+          </div>
+        </div>
+
+        <div class="hero-mark" id="heroMark">
+          <!-- Appears as the initials "ZX" once the words' Z / X gather; as you
+               scroll, "heng" and "iang" grow out of them (script.js), then
+               "I am" fades in. -->
+          <h1 class="hero-name" id="heroName" aria-label="Zheng Xiang">
+            <span class="name-track" id="nameTrack" aria-hidden="true">
+              <span class="name-part"><span class="ini">Z</span><span class="rest">heng</span></span>
+              <span class="name-part"><span class="ini">X</span><span class="rest">iang</span></span>
+            </span>
+          </h1>
+        </div>
+
+        <!-- Same line again, in lockstep: this is the copy you see (gradient
+             Z / X, pearl letters). The <h1> above is the accessible text. -->
+        <div class="hero-mark hero-mark--accent" aria-hidden="true">
+          <div class="hero-name">
+            <span class="name-track">
+              <span class="name-intro">I am</span>
+              <span class="name-part"><span class="ini">Z</span><span class="rest">heng</span></span>
+              <span class="name-part"><span class="ini">X</span><span class="rest">iang</span></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Scroll hint, shown once the frame has shrunk (script.js) -->
+        <div class="stage-chrome" id="stageChrome">
+          <a href="#about" class="scroll-hint">
+            <span>Scroll down for more information</span>
+            <svg class="chevrons" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path class="chev chev-1" d="M5 6l7 6 7-6"/>
+              <path class="chev chev-2" d="M5 12l7 6 7-6"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Everything after the hero sits on this sheet, which slides up over
+         the pinned hero (negative margin + extra pinned scroll in CSS). -->
+    <div class="page-cover" id="pageCover">
+
+    <!-- ================================================================
+         QUOTE — right after the hero. script.js lights the words up one
+         by one as you scroll, draws the signature, then fades the whole
+         section from dark to white into About.
+         ================================================================ -->
+    <section class="quote" id="quote" aria-label="Motto">
+      <div class="quote-stage">
+        <svg class="flow-lines" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <path pathLength="1" d="M-50 260 C 150 200, 250 60, 420 20"/>
+        <path pathLength="1" d="M-40 660 C 120 560, 170 420, 330 380"/>
+        <path pathLength="1" d="M1150 -20 C 1250 120, 1400 190, 1650 150"/>
+        <path pathLength="1" d="M1380 250 C 1480 420, 1430 580, 1650 700"/>
+        <path pathLength="1" d="M-30 980 C 200 860, 380 930, 540 820"/>
+        <path pathLength="1" d="M1080 1040 C 1250 900, 1420 970, 1640 860"/>
+        <path pathLength="1" d="M180 560 C 520 430, 1080 680, 1420 470"/>
+        <path pathLength="1" d="M600 -30 C 650 120, 820 200, 980 140"/>
+        <path pathLength="1" d="M-40 420 C 160 470, 300 520, 520 470"/>
+        <path pathLength="1" d="M1650 420 C 1450 380, 1300 300, 1180 360"/>
+        <path pathLength="1" d="M500 1040 C 620 900, 840 880, 1000 960"/>
+        <path pathLength="1" d="M1650 980 C 1500 820, 1380 760, 1500 620"/>
+        </svg>
+        <figure class="quote-figure">
+          <blockquote class="quote-text">
+            <p><strong>Curiosity</strong> writes the first line.<br><strong>Discipline</strong> ships the rest.</p>
+          </blockquote>
+          <figcaption class="quote-sign">
+            <svg viewBox="2 -6 716 718" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- coral -> violet -> blue across the whole signature -->
+                <linearGradient id="sigGradient" gradientUnits="userSpaceOnUse" x1="12" y1="700" x2="708" y2="0">
+                  <stop offset="0" stop-color="#f58a83"/>
+                  <stop offset="0.55" stop-color="#9778fd"/>
+                  <stop offset="1" stop-color="#52a4fb"/>
+                  <!-- the colours slowly turn around the signature -->
+                  <animateTransform attributeName="gradientTransform" type="rotate"
+                    values="0 360 350; 360 360 350" dur="14s" repeatCount="indefinite"/>
+                </linearGradient>
+              </defs>
+              <path class="sig-path" d="M40 451 C38.5 451.2 33.7 452.7 31 452 C28.3 451.3 25.2 448.8 24 447 C22.8 445.2 23.2 443.5 24 441 C24.8 438.5 24.2 437.2 29 432 C33.8 426.8 45.0 415.8 53 410 C61.0 404.2 69.2 400.7 77 397 C84.8 393.3 91.0 390.8 100 388 C109.0 385.2 120.3 381.5 131 380 C141.7 378.5 156.2 378.3 164 379 C171.8 379.7 174.5 381.7 178 384 C181.5 386.3 184.2 389.5 185 393 C185.8 396.5 184.8 400.5 183 405 C181.2 409.5 179.0 413.8 174 420 C169.0 426.2 156.8 437.5 153 442 C149.2 446.5 153.8 445.2 151 447 C148.2 448.8 139.7 450.3 136 453 C132.3 455.7 133.5 458.7 129 463 C124.5 467.3 121.5 469.7 109 479 C96.5 488.3 67.8 509.5 54 519 C40.2 528.5 31.8 531.8 26 536 C20.2 540.2 21.3 542.3 19 544 C16.7 545.7 11.7 546.3 12 546 C12.3 545.7 19.3 542.3 21 542 C22.7 541.7 20.0 543.7 22 544 C24.0 544.3 15.2 545.8 33 544 C50.8 542.2 106.2 534.7 129 533 C151.8 531.3 161.8 533.5 170 534 C178.2 534.5 176.2 535.0 178 536 C179.8 537.0 180.5 539.3 181 540"/>
+              <path class="sig-path" d="M83 468 C85.3 466.8 89.7 463.5 97 461 C104.3 458.5 120.5 454.3 127 453 C133.5 451.7 131.8 454.2 136 453 C140.2 451.8 149.2 446.8 152 446 C154.8 445.2 149.3 447.8 153 448 C156.7 448.2 170.5 447.2 174 447"/>
+              <path class="sig-path" d="M279 381 C284.7 391.3 301.2 424.7 313 443 C324.8 461.3 341.2 480.5 350 491 C358.8 501.5 360.5 501.7 366 506 C371.5 510.3 377.8 514.5 383 517 C388.2 519.5 392.2 520.3 397 521 C401.8 521.7 408.7 522.0 412 521 C415.3 520.0 413.0 523.3 417 515 C421.0 506.7 429.8 486.8 436 471 C442.2 455.2 451.0 430.0 454 420 C457.0 410.0 452.0 416.5 454 411 C456.0 405.5 462.7 391.8 466 387 C469.3 382.2 465.3 394.3 474 382 C482.7 369.7 506.8 329.7 518 313 C529.2 296.3 528.2 296.8 541 282 C553.8 267.2 581.0 237.5 595 224 C609.0 210.5 615.2 207.3 625 201 C634.8 194.7 647.0 189.0 654 186 C661.0 183.0 661.8 183.3 667 183 C672.2 182.7 679.8 182.2 685 184 C690.2 185.8 694.7 190.0 698 194 C701.3 198.0 703.3 201.0 705 208 C706.7 215.0 707.7 228.2 708 236 C708.3 243.8 708.7 244.0 707 255 C705.3 266.0 702.0 287.5 698 302 C694.0 316.5 687.7 331.0 683 342 C678.3 353.0 678.2 354.5 670 368 C661.8 381.5 647.5 405.7 634 423 C620.5 440.3 600.2 460.8 589 472 C577.8 483.2 573.7 485.2 567 490 C560.3 494.8 553.8 498.5 549 501 C544.2 503.5 541.2 504.3 538 505 C534.8 505.7 532.2 505.7 530 505 C527.8 504.3 525.8 501.7 525 501"/>
+              <path class="sig-path" d="M197 533 C210.8 523.2 252.8 494.8 280 474 C307.2 453.2 340.3 425.3 360 408 C379.7 390.7 390.5 378.5 398 370 C405.5 361.5 400.7 363.0 405 357 C409.3 351.0 419.7 338.7 424 334 C428.3 329.3 428.5 332.5 431 329 C433.5 325.5 439.2 312.7 439 313 C438.8 313.3 431.3 325.3 430 331 C428.7 336.7 430.0 344.0 431 347 C432.0 350.0 434.3 349.3 436 349 C437.7 348.7 432.2 361.3 441 345 C449.8 328.7 479.8 267.7 489 251 C498.2 234.3 492.7 253.0 496 245 C499.3 237.0 505.0 212.5 509 203 C513.0 193.5 511.7 205.8 520 188 C528.3 170.2 550.8 116.3 559 96 C567.2 75.7 566.0 77.2 569 66 C572.0 54.8 575.7 37.7 577 29 C578.3 20.3 578.0 18.0 577 14 C576.0 10.0 572.8 6.7 571 5 C569.2 3.3 568.5 3.0 566 4 C563.5 5.0 560.5 2.2 556 11 C551.5 19.8 547.0 26.2 539 57 C531.0 87.8 512.7 172.2 508 196 C503.3 219.8 513.2 191.7 511 200 C508.8 208.3 497.8 234.8 495 246 C492.2 257.2 498.8 244.5 494 267 C489.2 289.5 472.7 357.0 466 381 C459.3 405.0 468.0 395.7 454 411 C440.0 426.3 414.2 447.5 382 473 C349.8 498.5 281.7 548.8 261 564 C240.3 579.2 277.0 549.5 258 564 C239.0 578.5 173.0 631.5 147 651 C121.0 670.5 115.0 673.3 102 681 C89.0 688.7 76.8 693.7 69 697 C61.2 700.3 60.7 700.2 55 701 C49.3 701.8 39.8 702.5 35 702 C30.2 701.5 28.7 699.8 26 698 C23.3 696.2 20.7 694.0 19 691 C17.3 688.0 16.2 685.2 16 680 C15.8 674.8 15.8 667.7 18 660 C20.2 652.3 23.5 643.3 29 634 C34.5 624.7 42.0 614.0 51 604 C60.0 594.0 71.0 582.7 83 574 C95.0 565.3 112.5 556.8 123 552 C133.5 547.2 136.3 547.0 146 545 C155.7 543.0 170.5 540.2 181 540 C191.5 539.8 197.3 540.8 209 544 C220.7 547.2 236.2 552.0 251 559 C265.8 566.0 287.8 580.8 298 586 C308.2 591.2 306.2 589.2 312 590 C317.8 590.8 326.0 591.8 333 591 C340.0 590.2 347.7 587.8 354 585 C360.3 582.2 364.7 579.3 371 574 C377.3 568.7 386.0 560.2 392 553 C398.0 545.8 403.8 536.3 407 531 C410.2 525.7 410.3 522.7 411 521"/>
+            </svg>
+            <span class="sr-only">Zheng Xiang</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About pins in place while Journey slides up over it -->
+    <div class="about-journey">
+    <!-- ================================================================
+         ABOUT ME
+         ================================================================ -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="about-dim" aria-hidden="true"></div>
+      <div class="about-grid">
+        <figure class="about-photo">
+          <img src="assets/about-placeholder.jpg" alt="Portrait of Zheng Xiang" width="399" height="501" loading="lazy">
+          <figcaption>
+            <span>Zheng Xiang</span>
+            <span>Malaysia, UTC+8</span>
+          </figcaption>
+        </figure>
+
+        <div class="about-body">
+          <h2 class="section-title" id="aboutTitle">About me</h2>
+          <p class="about-lead">Code with purpose, not just syntax.</p>
+          <p>I'm Zheng Xiang — a web developer and software engineering student who is passionate about turning ideas into clean, interactive digital experiences. I work across the full stack, from structured Java backends to pixel-perfect responsive frontends.</p>
+          <p>My practice bridges academic rigor with creative exploration: database architecture, server-side logic in PHP, and client-side interactivity with vanilla JavaScript and the Canvas API. Every project I build aims for clarity, performance, and genuine user delight.</p>
+          <p class="about-open">Open to internships and part-time roles, and to building websites for local businesses.</p>
+          <div class="about-actions">
+            <a href="assets/Zheng-Xiang-CV.pdf" class="btn-call" download>Download CV</a>
+            <a href="#portfolio" class="btn-ghost">See my work</a>
+          </div>
+          <ul class="tag-list" aria-label="Specialties">
+            <li>Java &amp; OOP</li>
+            <li>Frontend development</li>
+            <li>Database design</li>
+            <li>Interactive canvas</li>
+          </ul>
+
+          <dl class="stats-list about-stats" aria-label="At a glance">
+            <div class="stat"><dt>Years of practice</dt><dd>2+</dd></div>
+            <div class="stat"><dt>Projects completed</dt><dd>10+</dd></div>
+            <div class="stat"><dt>Technologies used</dt><dd>5+</dd></div>
+            <div class="stat"><dt>Passion driven</dt><dd>100%</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MY JOURNEY — a chaptered history on near-black. script.js pins it: the chapter
+         title (left) and story (right) change while the pictures travel
+         up through the middle; 1/5 counter and a Skip button. Replace
+         the [ ] placeholders with your own story.
+         ================================================================ -->
+    <section class="journey" id="journey" aria-labelledby="journeyTitle">
+      <div class="journey-stage">
+        <svg class="flow-lines" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <path pathLength="1" d="M-50 260 C 150 200, 250 60, 420 20"/>
+        <path pathLength="1" d="M-40 660 C 120 560, 170 420, 330 380"/>
+        <path pathLength="1" d="M1150 -20 C 1250 120, 1400 190, 1650 150"/>
+        <path pathLength="1" d="M1380 250 C 1480 420, 1430 580, 1650 700"/>
+        <path pathLength="1" d="M-30 980 C 200 860, 380 930, 540 820"/>
+        <path pathLength="1" d="M1080 1040 C 1250 900, 1420 970, 1640 860"/>
+        <path pathLength="1" d="M180 560 C 520 430, 1080 680, 1420 470"/>
+        <path pathLength="1" d="M600 -30 C 650 120, 820 200, 980 140"/>
+        <path pathLength="1" d="M-40 420 C 160 470, 300 520, 520 470"/>
+        <path pathLength="1" d="M1650 420 C 1450 380, 1300 300, 1180 360"/>
+        <path pathLength="1" d="M500 1040 C 620 900, 840 880, 1000 960"/>
+        <path pathLength="1" d="M1650 980 C 1500 820, 1380 760, 1500 620"/>
+        </svg>
+        <h2 class="journey-label" id="journeyTitle">My journey</h2>
+        <ol class="journey-chapters">
+          <li class="chapter">
+            <h3 class="chapter-title">The spark</h3>
+            <figure class="chapter-art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><radialGradient id="j1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f58a83"/><stop offset="0.4" stop-color="#9778fd" stop-opacity="0.6"/><stop offset="1" stop-color="#9778fd" stop-opacity="0"/></radialGradient></defs>
+                <rect width="400" height="300" fill="#120d17"/>
+                <circle cx="200" cy="150" r="130" fill="url(#j1)"/>
+                <path d="M200 92 L212 138 L258 150 L212 162 L200 208 L188 162 L142 150 L188 138 Z" fill="#fff5f3"/>
+              </svg>
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-year">[20XX] · The beginning</p>
+              <p>It started with curiosity: [your first line of code: a game mod, a school project, a simple website]. Seeing something I typed come alive on screen was enough to hook me.</p>
+            </div>
+          </li>
+          <li class="chapter">
+            <h3 class="chapter-title">The foundation</h3>
+            <figure class="chapter-art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="300" fill="#15101c"/>
+                <rect y="236" width="400" height="64" fill="#1d1626"/>
+                <rect x="110" y="176" width="70" height="60" rx="6" fill="#653e9b"/>
+                <rect x="186" y="176" width="70" height="60" rx="6" fill="#9778fd"/>
+                <rect x="262" y="176" width="40" height="60" rx="6" fill="#4848b0"/>
+                <rect x="148" y="112" width="70" height="60" rx="6" fill="#f58a83"/>
+                <rect x="224" y="112" width="70" height="60" rx="6" fill="#52a4fb"/>
+                <rect x="186" y="48" width="70" height="60" rx="6" fill="#c4b3e0"/>
+              </svg>
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-year">[20XX] · University</p>
+              <p>Software Engineering at [University name] turned tinkering into engineering: Java and OOP, data structures, databases and how real systems are designed.</p>
+            </div>
+          </li>
+          <li class="chapter">
+            <h3 class="chapter-title">First build</h3>
+            <figure class="chapter-art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="300" fill="#120d17"/>
+                <rect x="70" y="56" width="260" height="188" rx="14" fill="#241c2e"/>
+                <rect x="70" y="56" width="260" height="30" rx="14" fill="#653e9b"/>
+                <circle cx="92" cy="71" r="5" fill="#f58a83"/><circle cx="108" cy="71" r="5" fill="#9778fd"/><circle cx="124" cy="71" r="5" fill="#52a4fb"/>
+                <rect x="92" y="104" width="96" height="120" rx="8" fill="#2e2539"/>
+                <rect x="202" y="104" width="106" height="14" rx="7" fill="#4a3d5c"/>
+                <rect x="202" y="128" width="80" height="14" rx="7" fill="#3a2f48"/>
+                <rect x="202" y="190" width="70" height="30" rx="15" fill="#9778fd"/>
+              </svg>
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-year">[20XX] · First project</p>
+              <p>My first full system: an academic portal in Java and MySQL, with course registration and timetable conflict checks. The first time other people relied on something I built.</p>
+            </div>
+          </li>
+          <li class="chapter">
+            <h3 class="chapter-title">In the field</h3>
+            <figure class="chapter-art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="300" fill="#15101c"/>
+                <path d="M120 150 L200 96 L280 150 L200 204 Z" fill="none" stroke="#3a2f48" stroke-width="4"/>
+                <circle cx="120" cy="150" r="30" fill="#f58a83"/>
+                <circle cx="200" cy="96" r="30" fill="#9778fd"/>
+                <circle cx="280" cy="150" r="30" fill="#52a4fb"/>
+                <circle cx="200" cy="204" r="30" fill="#653e9b"/>
+              </svg>
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-year">[20XX] · Experience</p>
+              <p>[Your internship or part-time role at Company name]: shipping features with a team, code reviews, deadlines and real users.</p>
+            </div>
+          </li>
+          <li class="chapter">
+            <h3 class="chapter-title">What's next</h3>
+            <figure class="chapter-art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="j5" x1="0" x2="1"><stop offset="0" stop-color="#f58a83"/><stop offset="0.55" stop-color="#9778fd"/><stop offset="1" stop-color="#52a4fb"/></linearGradient></defs>
+                <rect width="400" height="300" fill="#0f0b14"/>
+                <circle cx="200" cy="196" r="74" fill="url(#j5)"/>
+                <rect y="196" width="400" height="104" fill="#1d1626"/>
+                <path d="M200 300 L186 196 L214 196 Z" fill="#2e2539"/>
+              </svg>
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-year">Now</p>
+              <p>Going deeper into interactive web experiences and modern frameworks, and looking for a team where I can keep exploring and building things people enjoy.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="journey-count" aria-hidden="true"><span class="count-mark"></span><span><span class="count-now">1</span>/5</span></p>
+        <a href="#skills" class="journey-skip">Skip <span aria-hidden="true">&raquo;</span></a>
+      </div>
+    </section>
+    </div>
+    <!-- ================================================================
+         SKILLS — floating logos round the title, then what I work with,
+         grouped, and what I'm learning now
+         ================================================================ -->
+    <section class="section skills" id="skills" aria-labelledby="skillsTitle">
+      <!-- A full screen of tech logos floating round the title. They drift
+           on their own and slide out of the cursor's way (script.js). The
+           logos are decorative: the grouped list below says the same. Logos
+           from Devicon (MIT), in assets/skills/. --x / --y place each one. -->
+      <div class="skills-hero">
+        <ul class="float-field" aria-hidden="true">
+          <li class="float-icon" style="--x:9%; --y:20%; --i:0; --dur:7.2s"><span class="float-tile"><img src="assets/skills/cplusplus-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:91%; --y:27%; --i:1; --dur:8.4s"><span class="float-tile"><img src="assets/skills/java-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:29%; --y:14%; --i:2; --dur:6.6s"><span class="float-tile"><img src="assets/skills/html5-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:71%; --y:15%; --i:3; --dur:9.1s"><span class="float-tile"><img src="assets/skills/css3-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:14%; --y:42%; --i:4; --dur:7.8s"><span class="float-tile"><img src="assets/skills/javascript-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:88%; --y:52%; --i:5; --dur:6.9s"><span class="float-tile"><img src="assets/skills/php-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:6%; --y:66%; --i:6; --dur:8.8s"><span class="float-tile"><img src="assets/skills/mysql-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:76%; --y:78%; --i:7; --dur:7.4s"><span class="float-tile"><img src="assets/skills/git-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:50%; --y:13%; --i:8; --dur:9.6s"><span class="float-tile"><img src="assets/skills/github-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:12%; --y:88%; --i:9; --dur:6.4s"><span class="float-tile"><img src="assets/skills/vscode-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:92%; --y:88%; --i:10; --dur:8.1s"><span class="float-tile"><img src="assets/skills/visualstudio-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:31%; --y:90%; --i:11; --dur:7.6s"><span class="float-tile"><img src="assets/skills/react-original.svg" alt="" width="40" height="40"></span></li>
+          <li class="float-icon" style="--x:56%; --y:92%; --i:12; --dur:9.3s"><span class="float-tile float-tile--text">ASM</span></li>
+        </ul>
+
+        <div class="skills-hero-text">
+          <h2 class="skills-heading" id="skillsTitle">Skills</h2>
+          <p class="skills-lead">The languages and tools behind everything you're about to see, from C++ and Assembly to the web.</p>
+          <a href="#portfolio" class="btn-call btn-large">See my work</a>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tag-list"><li>C++</li><li>Java</li><li>x86 Assembly (MASM)</li><li>JavaScript</li><li>SQL</li></ul>
+        </article>
+        <article class="skill-group">
+          <h3>Web</h3>
+          <ul class="tag-list"><li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>PHP</li><li>MySQL</li><li>Responsive design</li></ul>
+        </article>
+        <article class="skill-group">
+          <h3>Concepts</h3>
+          <ul class="tag-list"><li>Object-oriented programming</li><li>Data structures</li><li>Database design</li><li>Computer architecture</li></ul>
+        </article>
+        <article class="skill-group">
+          <h3>Tools</h3>
+          <ul class="tag-list"><li>Git &amp; GitHub</li><li>Visual Studio</li><li>VS Code</li><li>NetBeans</li></ul>
+        </article>
+      </div>
+
+      <!-- keep this short and up to date -->
+      <div class="learning">
+        <h3 class="learning-title">Learning now</h3>
+        <ul class="now-list">
+          <li class="now-item">
+            <span class="now-label">Learning</span>
+            <h4 class="now-title">React &amp; component design</h4>
+            <p>Rebuilding small projects as reusable components.</p>
+          </li>
+          <li class="now-item">
+            <span class="now-label">Building</span>
+            <h4 class="now-title">UniLife Copilot &amp; SettleNGo</h4>
+            <p>Two web apps of my own, from idea to launch.</p>
+          </li>
+          <li class="now-item">
+            <span class="now-label">Next</span>
+            <h4 class="now-title">[A course, book or tool]</h4>
+            <p>[One line on why it matters to you.]</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Skills' white fades into the Works black -->
+    <div class="works-fade works-fade--in" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         PORTFOLIO — a wheel of works. At rest the projects sit in a ring
+         round the title; scrolling opens the ring into a drum and turns it,
+         one project to the front at a time (script.js). Without motion it
+         is a plain grid. Covers are drawn placeholders: swap each <svg> for
+         an <img src="assets/your-screenshot.jpg" alt=""> when you have one.
+         ================================================================ -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
+      <div class="works-stage">
+        <svg class="flow-lines" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <path pathLength="1" d="M-50 260 C 150 200, 250 60, 420 20"/>
+        <path pathLength="1" d="M-40 660 C 120 560, 170 420, 330 380"/>
+        <path pathLength="1" d="M1150 -20 C 1250 120, 1400 190, 1650 150"/>
+        <path pathLength="1" d="M1380 250 C 1480 420, 1430 580, 1650 700"/>
+        <path pathLength="1" d="M-30 980 C 200 860, 380 930, 540 820"/>
+        <path pathLength="1" d="M1080 1040 C 1250 900, 1420 970, 1640 860"/>
+        <path pathLength="1" d="M180 560 C 520 430, 1080 680, 1420 470"/>
+        <path pathLength="1" d="M600 -30 C 650 120, 820 200, 980 140"/>
+        <path pathLength="1" d="M-40 420 C 160 470, 300 520, 520 470"/>
+        <path pathLength="1" d="M1650 420 C 1450 380, 1300 300, 1180 360"/>
+        <path pathLength="1" d="M500 1040 C 620 900, 840 880, 1000 960"/>
+        <path pathLength="1" d="M1650 980 C 1500 820, 1380 760, 1500 620"/>
+        </svg>
+        <div class="works-label">
+          <h2 class="works-heading" id="portfolioTitle">Works <span class="works-year">'26</span></h2>
+          <p class="works-hint">Uni projects, from C++ to the web. Scroll to turn the wheel.</p>
+        </div>
+
+        <div class="works-wheel">
+          <ul class="works-list">
+            <li class="works-item">
+              <a class="works-card" href="https://github.com/LaiZhengXiang/LotusPosSystem" target="_blank" rel="noopener noreferrer" aria-label="Lotus POS on GitHub">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1438"/><stop offset="1" stop-color="#f58a83"/></linearGradient>
+                      <linearGradient id="wc1p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2c9"/><stop offset="1" stop-color="#9778fd"/></linearGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="url(#wc1)"/>
+                    <circle cx="460" cy="70" r="150" fill="#ffffff" opacity="0.06"/>
+                    <path d="M214 92 h152 v236 l-19 -12 l-19 12 l-19 -12 l-19 12 l-19 -12 l-19 12 l-19 -12 l-19 12 z" fill="#fff7f5"/>
+                    <path d="M290 112 c-14 14 -14 34 0 46 c14 -12 14 -32 0 -46z M290 158 c-6 -18 -26 -28 -42 -24 c4 18 22 28 42 24z M290 158 c6 -18 26 -28 42 -24 c-4 18 -22 28 -42 24z" fill="url(#wc1p)"/>
+                    <g fill="#3a1438" opacity="0.35"><rect x="238" y="186" width="70" height="7" rx="3.5"/><rect x="322" y="186" width="20" height="7" rx="3.5"/><rect x="238" y="206" width="56" height="7" rx="3.5"/><rect x="322" y="206" width="20" height="7" rx="3.5"/><rect x="238" y="226" width="80" height="7" rx="3.5"/><rect x="322" y="226" width="20" height="7" rx="3.5"/></g>
+                    <rect x="238" y="252" width="104" height="2" fill="#3a1438" opacity="0.3"/>
+                    <rect x="238" y="266" width="44" height="10" rx="5" fill="#3a1438" opacity="0.75"/><rect x="306" y="266" width="36" height="10" rx="5" fill="#f58a83"/>
+                    <text x="36" y="56" class="works-tag">C++</text>
+                  </svg>
+                  <span class="works-go" aria-hidden="true">View <svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></span>
+                </span>
+              </a>
+              <div class="works-info">
+                <h3 class="works-title">Lotus POS</h3>
+                <p class="works-stack">C++ · Food ordering system</p>
+                <p class="works-desc">My first-year build: staff login, menu ordering, GST billing, stock tracking and a printed receipt, all in the console.</p>
+                <a class="works-link" href="https://github.com/LaiZhengXiang/LotusPosSystem" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </li>
+
+            <li class="works-item">
+              <a class="works-card" href="https://github.com/LaiZhengXiang/coa-assembly-project" target="_blank" rel="noopener noreferrer" aria-label="Café system in Assembly on GitHub">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140c33"/><stop offset="1" stop-color="#4848b0"/></linearGradient>
+                      <linearGradient id="wc2s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9778fd"/><stop offset="1" stop-color="#f58a83" stop-opacity="0"/></linearGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="url(#wc2)"/>
+                    <g class="works-code" fill="#c4b3e0" opacity="0.32">
+                      <text x="36" y="118">MOV  EAX, price</text>
+                      <text x="36" y="146">ADD  EAX, tax</text>
+                      <text x="36" y="174">CMP  ECX, 0</text>
+                      <text x="36" y="202">JNZ  next_order</text>
+                      <text x="36" y="230">PUSH EBX</text>
+                      <text x="36" y="258">CALL print_bill</text>
+                    </g>
+                    <g fill="none" stroke="url(#wc2s)" stroke-width="7" stroke-linecap="round">
+                      <path d="M356 150 c-14 -18 14 -30 0 -50"/><path d="M394 150 c-14 -18 14 -30 0 -50"/><path d="M432 150 c-14 -18 14 -30 0 -50"/>
+                    </g>
+                    <path d="M326 170 h140 v62 a60 60 0 0 1 -60 60 h-20 a60 60 0 0 1 -60 -60z" fill="#f4f0fa"/>
+                    <path d="M466 186 h12 a26 26 0 0 1 0 52 h-14" fill="none" stroke="#f4f0fa" stroke-width="12"/>
+                    <rect x="300" y="300" width="194" height="10" rx="5" fill="#f4f0fa" opacity="0.5"/>
+                    <text x="36" y="56" class="works-tag">x86 ASM</text>
+                  </svg>
+                  <span class="works-go" aria-hidden="true">View <svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></span>
+                </span>
+              </a>
+              <div class="works-info">
+                <h3 class="works-title">Café Counter</h3>
+                <p class="works-stack">x86 Assembly (MASM) · Café ordering system</p>
+                <p class="works-desc">A café ordering program written at register level: menu input, totals and tax in CPU registers, and strings handled straight in memory.</p>
+                <a class="works-link" href="https://github.com/LaiZhengXiang/coa-assembly-project" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </li>
+
+            <li class="works-item">
+              <a class="works-card" href="https://github.com/LaiZhengXiang/Electro-Smart-System" target="_blank" rel="noopener noreferrer" aria-label="Electro Smart System on GitHub">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a38"/><stop offset="1" stop-color="#52a4fb"/></linearGradient>
+                      <radialGradient id="wc3d" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9ecff"/><stop offset="1" stop-color="#9778fd"/></radialGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="url(#wc3)"/>
+                    <g fill="none" stroke="#d9ecff" stroke-width="2" opacity="0.45">
+                      <rect x="40" y="96" width="132" height="92" rx="8"/><path d="M40 124 h132 M40 156 h132"/>
+                      <rect x="40" y="250" width="132" height="70" rx="8"/><path d="M40 278 h132"/>
+                      <path d="M106 188 v62 M98 240 l8 10 l8 -10"/>
+                    </g>
+                    <g fill="#d9ecff" opacity="0.6"><rect x="54" y="106" width="64" height="8" rx="4"/><rect x="54" y="260" width="52" height="8" rx="4"/></g>
+                    <rect x="290" y="78" width="200" height="252" rx="22" fill="#f4f6ff"/>
+                    <rect x="290" y="78" width="200" height="50" rx="22" fill="#dfe6fb"/>
+                    <circle cx="322" cy="103" r="8" fill="#52a4fb"/><circle cx="350" cy="103" r="8" fill="#9778fd"/><rect x="398" y="97" width="70" height="12" rx="6" fill="#bccaf0"/>
+                    <circle cx="390" cy="226" r="70" fill="#c9d4f4"/>
+                    <circle cx="390" cy="226" r="54" fill="url(#wc3d)"/>
+                    <path d="M354 236 q36 -26 72 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+                    <text x="36" y="56" class="works-tag">Java</text>
+                  </svg>
+                  <span class="works-go" aria-hidden="true">View <svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></span>
+                </span>
+              </a>
+              <div class="works-info">
+                <h3 class="works-title">Electro Smart System</h3>
+                <p class="works-stack">Java · OOP · NetBeans</p>
+                <p class="works-desc">An appliance store manager built on encapsulation, inheritance and polymorphism: inventory, customer profiles and checkout with tax.</p>
+                <a class="works-link" href="https://github.com/LaiZhengXiang/Electro-Smart-System" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </li>
+
+            <li class="works-item">
+              <div class="works-card">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f0fa"/><stop offset="1" stop-color="#c4b3e0"/></linearGradient>
+                      <linearGradient id="wc4g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f58a83"/><stop offset="0.55" stop-color="#9778fd"/><stop offset="1" stop-color="#52a4fb"/></linearGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="url(#wc4)"/>
+                    <rect x="70" y="92" width="270" height="236" rx="20" fill="#ffffff"/>
+                    <rect x="70" y="92" width="270" height="52" rx="20" fill="#653e9b"/><rect x="70" y="124" width="270" height="20" fill="#653e9b"/>
+                    <g fill="#e9e2f5">
+                      <rect x="92" y="164" width="40" height="34" rx="8"/><rect x="142" y="164" width="40" height="34" rx="8"/><rect x="192" y="164" width="40" height="34" rx="8"/><rect x="242" y="164" width="40" height="34" rx="8"/>
+                      <rect x="92" y="208" width="40" height="34" rx="8"/><rect x="192" y="208" width="40" height="34" rx="8"/><rect x="242" y="208" width="40" height="34" rx="8"/><rect x="292" y="164" width="28" height="34" rx="8"/>
+                      <rect x="92" y="252" width="40" height="34" rx="8"/><rect x="142" y="252" width="40" height="34" rx="8"/><rect x="242" y="252" width="40" height="34" rx="8"/>
+                    </g>
+                    <rect x="142" y="208" width="40" height="34" rx="8" fill="#f58a83"/><rect x="192" y="252" width="40" height="34" rx="8" fill="#9778fd"/>
+                    <path d="M330 150 h170 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-120 l-30 26 v-26 h-20 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20z" fill="url(#wc4g)"/>
+                    <path d="M384 206 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8z" fill="#ffffff"/>
+                    <rect x="434" y="196" width="60" height="9" rx="4.5" fill="#ffffff" opacity="0.85"/><rect x="434" y="216" width="42" height="9" rx="4.5" fill="#ffffff" opacity="0.6"/>
+                    <text x="36" y="56" class="works-tag works-tag--ink">Web</text>
+                  </svg>
+                  <span class="works-badge">In progress</span>
+                </span>
+              </div>
+              <div class="works-info">
+                <h3 class="works-title">UniLife Copilot</h3>
+                <p class="works-stack">Web app · In progress</p>
+                <p class="works-desc">A helper for everyday uni life: classes, deadlines and plans in one place. Still being built.</p>
+                <span class="works-status">In progress</span>
+              </div>
+            </li>
+
+            <li class="works-item">
+              <div class="works-card">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f58a83"/><stop offset="0.6" stop-color="#9778fd"/><stop offset="1" stop-color="#52a4fb"/></linearGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="url(#wc5)"/>
+                    <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+                      <path d="M0 120 h580 M0 220 h580 M0 320 h580 M140 0 v400 M300 0 v400 M460 0 v400"/>
+                    </g>
+                    <path d="M150 280 C 230 280, 230 170, 300 170 S 380 120, 420 140" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+                    <path d="M150 300 c-30 -34 -44 -54 -44 -76 a44 44 0 0 1 88 0 c0 22 -14 42 -44 76z" fill="#ffffff"/>
+                    <circle cx="150" cy="224" r="16" fill="#f58a83"/>
+                    <path d="M396 176 l52 -42 l52 42 v74 h-104z" fill="#ffffff"/>
+                    <path d="M384 182 l64 -54 l64 54" fill="none" stroke="#653e9b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="434" y="206" width="28" height="44" rx="4" fill="#9778fd"/>
+                    <text x="36" y="56" class="works-tag">Web</text>
+                  </svg>
+                  <span class="works-badge">In progress</span>
+                </span>
+              </div>
+              <div class="works-info">
+                <h3 class="works-title">SettleNGo</h3>
+                <p class="works-stack">Web app · In progress</p>
+                <p class="works-desc">A web platform that helps people get settled in faster. Still being built.</p>
+                <span class="works-status">In progress</span>
+              </div>
+            </li>
+
+            <li class="works-item">
+              <a class="works-card" href="https://github.com/LaiZhengXiang?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="All my repositories on GitHub">
+                <span class="works-face">
+                  <svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="wc6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f58a83"/><stop offset="0.55" stop-color="#9778fd"/><stop offset="1" stop-color="#52a4fb"/></linearGradient>
+                    </defs>
+                    <rect width="580" height="400" fill="#1a1020"/>
+                    <rect x="14" y="14" width="552" height="372" rx="14" fill="none" stroke="url(#wc6)" stroke-width="3" stroke-dasharray="10 10"/>
+                    <text x="290" y="196" text-anchor="middle" class="works-more" fill="url(#wc6)">MORE SOON</text>
+                    <text x="290" y="246" text-anchor="middle" class="works-code" fill="#c4b3e0" opacity="0.7">github.com/LaiZhengXiang</text>
+                    <text x="36" y="56" class="works-tag">Next</text>
+                  </svg>
+                  <span class="works-go" aria-hidden="true">View <svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></span>
+                </span>
+              </a>
+              <div class="works-info">
+                <h3 class="works-title">More soon</h3>
+                <p class="works-stack">GitHub · Everything else</p>
+                <p class="works-desc">New projects go here as I build them. Everything so far is on my GitHub.</p>
+                <a class="works-link" href="https://github.com/LaiZhengXiang?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- the front project's details, filled in by script.js -->
+        <div class="works-detail" aria-live="polite"></div>
+
+        <!-- jump straight to a project -->
+        <ol class="works-index" aria-label="Projects">
+          <li><button type="button">Lotus POS</button></li>
+          <li><button type="button">Café Counter</button></li>
+          <li><button type="button">Electro Smart System</button></li>
+          <li><button type="button">UniLife Copilot</button></li>
+          <li><button type="button">SettleNGo</button></li>
+          <li><button type="button">More soon</button></li>
+        </ol>
+      </div>
+    </section>
+    <!-- the dark band hands over to the white sections below -->
+    <div class="works-fade" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         CERTIFICATIONS & AWARDS — replace the [ ] placeholders
+         ================================================================ -->
+    <section class="section certifications" id="certifications" aria-labelledby="certTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="certTitle">Certifications</h2>
+        <p class="section-intro">Courses, competitions and recognition along the way.</p>
+      </div>
+
+      <ul class="post-list">
+        <li class="post">
+          <span class="post-meta">[Issuer] · [Year]</span>
+          <h3 class="post-title">[Certificate name, e.g. a Java or web development course]</h3>
+        </li>
+        <li class="post">
+          <span class="post-meta">[Event] · [Year]</span>
+          <h3 class="post-title">[Hackathon, competition or award]</h3>
+        </li>
+        <li class="post">
+          <span class="post-meta">[University] · [Year]</span>
+          <h3 class="post-title">[Dean's list or academic award]</h3>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================================================================
+         FOR LOCAL BUSINESSES — the offer, in plain words for shop owners.
+         Replace 60XXXXXXXXX in the WhatsApp links with your number
+         (country code, no + or spaces), here and in Contact.
+         ================================================================ -->
+    <section class="section business" id="business" aria-labelledby="businessTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="businessTitle">For local businesses</h2>
+        <p class="section-intro">Run a restaurant, café or supply shop? I build simple websites that help customers find you, see what you offer and message you.</p>
+      </div>
+
+      <div class="business-panel">
+        <h3 class="business-sub">What you get</h3>
+        <ul class="offer-grid">
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+            <h4>Your menu or products</h4>
+            <p>Dishes, prices and photos, laid out clearly.</p>
+          </li>
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <h4>Hours &amp; location</h4>
+            <p>Opening times and a map, so people can walk in.</p>
+          </li>
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
+            <h4>WhatsApp button</h4>
+            <p>Customers tap once to order or ask a question.</p>
+          </li>
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <h4>Made for phones</h4>
+            <p>Looks right on any screen, loads fast.</p>
+          </li>
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <h4>Easy to find</h4>
+            <p>Set up so your shop shows up on Google.</p>
+          </li>
+          <li class="offer">
+            <svg class="offer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>
+            <h4>Simple updates</h4>
+            <p>New price or new dish? Send me a message.</p>
+          </li>
+        </ul>
+
+        <h3 class="business-sub">How it works</h3>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h4>Chat</h4>
+            <p>Tell me about your shop on WhatsApp: what you sell and what you need.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h4>I build</h4>
+            <p>I make a first version and change it until you're happy with it.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h4>Go live</h4>
+            <p>Your website goes online with its own link to share anywhere.</p>
+          </li>
+        </ol>
+
+        <div class="business-cta">
+          <a href="https://wa.me/60XXXXXXXXX" class="btn-call btn-large" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          <a href="#contact" class="btn-ghost">Other ways to reach me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PERSONAL INVENTORY — hobbies, as a small bento grid. The tiles use
+         placeholder artwork: swap each <svg> for an <img> when you have one
+         ================================================================ -->
+    <section class="section inventory" id="inventory" aria-labelledby="inventoryTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="inventoryTitle">Off the clock</h2>
+        <p class="section-intro">A few things that keep me curious when I'm not coding.</p>
+      </div>
+
+      <ul class="bento">
+        <li class="bento-tile bento-tile--big">
+          <div class="bento-art">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="b1g" x1="0" x2="1"><stop offset="0" stop-color="#f58a83"/><stop offset="0.55" stop-color="#9778fd"/><stop offset="1" stop-color="#52a4fb"/></linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="#efe9f7"/>
+              <path d="M-20 230 C 120 200, 260 250, 420 190" stroke="#dcd2ec" stroke-width="44" fill="none"/>
+              <path d="M40 120 h150" stroke="url(#b1g)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M80 150 h190" stroke="url(#b1g)" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+              <path d="M20 180 h120" stroke="url(#b1g)" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+              <circle cx="310" cy="130" r="38" fill="none" stroke="#653e9b" stroke-width="10"/>
+              <circle cx="310" cy="130" r="10" fill="#653e9b"/>
+            </svg>
+          </div>
+          <div class="bento-info">
+            <h3 class="work-title">Cars &amp; speed</h3>
+            <p class="work-desc">Race weekends, car design and the engineering behind going fast.</p>
+          </div>
+        </li>
+        <li class="bento-tile">
+          <div class="bento-art">
+            <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="160" fill="#f6f1fb"/>
+              <g fill="#9778fd">
+                <rect x="60" y="70" width="12" height="20" rx="6"/>
+                <rect x="84" y="50" width="12" height="60" rx="6"/>
+                <rect x="108" y="34" width="12" height="92" rx="6" fill="#653e9b"/>
+                <rect x="132" y="58" width="12" height="44" rx="6"/>
+                <rect x="156" y="42" width="12" height="76" rx="6" fill="#f58a83"/>
+                <rect x="180" y="62" width="12" height="36" rx="6"/>
+                <rect x="204" y="48" width="12" height="64" rx="6" fill="#52a4fb"/>
+                <rect x="228" y="70" width="12" height="20" rx="6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-info">
+            <h3 class="work-title">Tunes &amp; vibes</h3>
+            <p class="work-desc">Playlists for deep focus and late-night builds.</p>
+          </div>
+        </li>
+        <li class="bento-tile">
+          <div class="bento-art">
+            <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="160" fill="#eae7f8"/>
+              <polygon points="110,62 150,48 190,62 150,76" fill="#9778fd"/>
+              <polygon points="110,62 150,76 150,122 110,108" fill="#653e9b"/>
+              <polygon points="190,62 150,76 150,122 190,108" fill="#4848b0"/>
+              <circle cx="222" cy="104" r="18" fill="#f58a83"/>
+              <rect x="64" y="96" width="30" height="26" rx="6" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="bento-info">
+            <h3 class="work-title">Gear &amp; collectibles</h3>
+            <p class="work-desc">Desk setup, tech gadgets and a growing shelf of collectibles.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================================================================
+         CONTACT — two ways in: opportunities (email, LinkedIn, CV) and
+         websites for businesses (WhatsApp). Put your CV at
+         assets/Zheng-Xiang-CV.pdf and your number in the WhatsApp link.
+         ================================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <h2 class="contact-title" id="contactTitle">Let's talk</h2>
+      <p class="contact-text">Whether you're hiring or need a website for your shop, I'd love to hear from you.</p>
+
+      <div class="contact-paths">
+        <article class="contact-path">
+          <h3>Jobs &amp; opportunities</h3>
+          <p>Internship, part-time role or a project team? Email me or connect on LinkedIn.</p>
+          <div class="contact-actions">
+            <a href="mailto:zhengxiang.dev@example.com" class="btn-call" id="emailLink">Email me</a>
+            <button type="button" class="btn-ghost js-copy-email">Copy email</button>
+          </div>
+          <ul class="contact-socials" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/LaiZhengXiang" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="assets/Zheng-Xiang-CV.pdf" download>Download CV</a></li>
+          </ul>
+        </article>
+
+        <article class="contact-path">
+          <h3>A website for your business</h3>
+          <p>Tell me about your restaurant, café or shop and I'll reply with ideas.</p>
+          <div class="contact-actions">
+            <a href="https://wa.me/60XXXXXXXXX" class="btn-call" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2024–2026 Zheng Xiang</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

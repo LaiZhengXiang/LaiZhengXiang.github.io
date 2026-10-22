@@ -1,0 +1,12 @@
+# Snapshots made while designing; Git keeps the history now
+backup-*/
+backups/
+
+# Local Claude Code settings (dev server config)
+.claude/
+
+# Stand-in photos of someone else: not ours to publish.
+# Replace them with your own photos, then delete these lines.
+assets/portrait-cutout.png
+assets/portrait-placeholder.png
+assets/about-placeholder.jpg
