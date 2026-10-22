@@ -1219,9 +1219,12 @@ button {
 .section.portfolio {
   position: relative;
   max-width: none;
-  margin-top: 0;
+  /* tucked 1px under Journey, so no hairline of the white page shows
+     through the seam between the two dark sections */
+  margin-top: -1px;
   padding: clamp(64px, 9vw, 120px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
-  background: #000;
+  /* eases in from the journey's near-black */
+  background: linear-gradient(to bottom, var(--midnight), #000 40svh);
   color: var(--pearl);
 }
 
@@ -1437,15 +1440,10 @@ a.works-card:focus-visible .works-go {
   display: none;
 }
 
-/* the dark band hands over to the white sections, and Skills' white
-   fades into it */
+/* the dark band hands over to the white sections */
 .works-fade {
   height: 40svh;
   background: linear-gradient(to bottom, #000, var(--bg));
-}
-
-.works-fade--in {
-  background: linear-gradient(to bottom, var(--bg), #000);
 }
 
 /* ---- the wheel (motion on) */
