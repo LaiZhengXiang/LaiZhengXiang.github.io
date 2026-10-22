@@ -1289,7 +1289,11 @@ button {
   aspect-ratio: 580 / 400;
   border-radius: 14px;
   background: #1a1020;
-  box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.8);
+  /* a soft pale halo behind each card, so dark covers lift off the black */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 70px 4px rgba(214, 205, 235, 0.11),
+    0 26px 50px -26px rgba(0, 0, 0, 0.8);
   transition: box-shadow var(--ease-ui);
 }
 
@@ -1297,6 +1301,17 @@ button {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* a real screenshot: shown whole on its own dark background, with room
+   around it, rather than cropped to the card */
+.works-face > .works-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7%;
+  background: #0c0c0c;
+  object-fit: contain;
 }
 
 /* the same soft gradient glow as the buttons */
@@ -1433,6 +1448,24 @@ a.works-card:focus-visible .works-go {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* hover the front card and its cover turns into the demo, muted and
+   looping (script.js loads and plays it) */
+.works-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0c0c0c;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.works-face.is-playing .works-preview {
+  opacity: 1;
 }
 
 .works-detail,

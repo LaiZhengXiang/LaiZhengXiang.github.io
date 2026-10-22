@@ -633,6 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function setWorksFront(i) {
     worksFront = i;
+    works.forEach((w) => { if (w.stopPreview) w.stopPreview(); });
     works.forEach((w, k) => {
       w.el.classList.toggle('is-front', k === i);
       if (w.card.tagName === 'A') w.card.tabIndex = k === i ? 0 : -1;
@@ -734,6 +735,38 @@ document.addEventListener('DOMContentLoaded', () => {
     s.setProperty('--detail-w', `${Math.max(220, (w - cardW) / 2 - Math.max(w * 0.05, 24) - 32).toFixed(0)}px`);
     worksTurn = -1;
   }
+
+  // hovering the front card plays its demo in place of the cover. The
+  // cover only fades out once frames are actually playing, so a slow or
+  // refused start just leaves the cover showing.
+  const canHoverWorks = window.matchMedia('(hover: hover) and (pointer: fine)');
+  works.forEach((w) => {
+    const preview = w.el.querySelector('.works-preview');
+    if (!preview) return;
+    const face = preview.closest('.works-face');
+    let wanted = false;
+    const stop = () => {
+      wanted = false;
+      face.classList.remove('is-playing');
+      preview.pause();
+    };
+    w.card.addEventListener('pointerenter', () => {
+      if (!canHoverWorks.matches || reduceMotion.matches) return;
+      if (!w.el.classList.contains('is-front') || worksTurn < 0.99) return;
+      wanted = true;
+      if (!preview.src) preview.src = preview.dataset.src; // load it the first time
+      preview.play().catch(() => {});
+    });
+    preview.addEventListener('canplay', () => {
+      if (wanted && preview.paused) preview.play().catch(() => {});
+    });
+    preview.addEventListener('playing', () => {
+      if (wanted) face.classList.add('is-playing');
+      else preview.pause();
+    });
+    w.card.addEventListener('pointerleave', stop);
+    w.stopPreview = stop;
+  });
 
   if (portfolio && works.length) {
     // a card that is not at the front turns the wheel to it instead
