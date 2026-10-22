@@ -772,7 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Certifications: the scattered gallery slides right to left, one
   // pixel per pixel scrolled; far items move slower and meet their spot
-  // halfway through, and the contour lines drift slowest of all
+  // halfway through, and the big outlined word drifts slowest of all
   const gallery = document.getElementById('certifications');
   const galItems = gallery
     ? Array.from(gallery.querySelectorAll('.gal-intro, .gal-item')).map((el) => ({
@@ -780,8 +780,8 @@ document.addEventListener('DOMContentLoaded', () => {
       speed: el.classList.contains('gal-item--far') ? 0.75 : 1,
     }))
     : [];
-  const galLines = gallery ? gallery.querySelector('.gal-contours') : null;
-  const GAL_LINES = 0.3; // speed of the contour lines
+  const galWord = gallery ? gallery.querySelector('.gal-word') : null;
+  const GAL_WORD = 0.3;  // speed of the big word
   const GAL_HOLD = 0.2;  // screens to rest on the last item
   let galTravel = 0;
   let galNow = -1;
@@ -793,7 +793,7 @@ document.addEventListener('DOMContentLoaded', () => {
       galTravel = 0;
       gallery.style.height = '';
       galItems.forEach(({ el }) => { el.style.transform = ''; });
-      if (galLines) galLines.removeAttribute('style');
+      if (galWord) galWord.style.transform = '';
       return;
     }
     // slide until the last near item is in, with a margin on the right
@@ -816,10 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const x = -t * galTravel * speed - 0.5 * galTravel * (1 - speed);
       el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     });
-    if (galLines) {
-      galLines.style.transform = `translate3d(${(-t * galTravel * GAL_LINES).toFixed(1)}px, 0, 0)`;
-      galLines.style.opacity = clamp01(t * 3).toFixed(3);
-    }
+    if (galWord) galWord.style.transform = `translate3d(${(-t * galTravel * GAL_WORD).toFixed(1)}px, 0, 0)`;
   }
 
   // switch the pinned modes on (motion allowed) or off, and measure
@@ -1001,6 +998,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       kick();
     });
+  }
+
+  // =========================================================================
+  // 2d. RISE-IN: [data-rise] cards float up into place the first time they
+  //     come into view (staggered by their --i in CSS)
+  // =========================================================================
+  const risers = Array.from(document.querySelectorAll('[data-rise]'));
+
+  if (risers.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('can-rise');
+    const rise = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-risen');
+        rise.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    risers.forEach((el) => rise.observe(el));
   }
 
   // =========================================================================

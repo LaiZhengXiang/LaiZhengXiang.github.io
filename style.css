@@ -1667,14 +1667,17 @@ a.works-card:focus-visible .works-go {
    pop in one by one when the screen comes into view (.is-in). */
 .section.skills {
   padding-top: 0;
+  /* a little room before the lilac Certifications band */
+  padding-bottom: clamp(48px, 6vw, 80px);
 }
 
 .skills-hero {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: max(640px, 100svh);
-  margin: 0 calc(50% - 50vw) clamp(32px, 5vw, 64px);
+  /* a little under a screen, so the cards below peek in */
+  min-height: max(600px, 88svh);
+  margin: 0 calc(50% - 50vw) clamp(16px, 2.5vw, 32px);
   overflow: hidden;
 }
 
@@ -1800,43 +1803,87 @@ a.works-card:focus-visible .works-go {
   }
 }
 
-/* Skills: grouped tags on pale lilac cards, then "Learning now" */
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(12px, 1.6vw, 20px);
-}
-
-.skill-group {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--radius-panel);
-  background: var(--brand-50);
-}
-
-.skill-group h3 {
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.skill-group .tag-list li {
-  background: #ffffff;
-}
-
-.learning {
-  margin-top: clamp(40px, 6vw, 72px);
-}
-
-.learning-title {
+/* Skills, second half: one bento right under the logos. Four compact
+   groups in a row (their tags carry the same logos), then "Learning now"
+   as a full-width card that closes the section. */
+.skill-kicker {
   margin-bottom: 20px;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.skill-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: var(--radius-panel);
+  background: var(--brand-50);
+}
+
+.skill-group h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.skill-group .tag-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+}
+
+.skill-group .tag-list img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Learning now: the same pale card, full width, with a live dot */
+.skill-group--now {
+  grid-column: 1 / -1;
+}
+
+.now-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .skill-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skill-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards that rise into place the first time they're seen (script.js adds
+   .can-rise to <html> when motion is allowed, then .is-risen per card) */
+.can-rise [data-rise] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--i, 0) * 90ms),
+    transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--i, 0) * 90ms);
+}
+
+.can-rise [data-rise].is-risen {
+  opacity: 1;
+  transform: none;
 }
 
 /* For local businesses: what you get, three steps, one button */
@@ -2284,13 +2331,17 @@ a.works-card:focus-visible .works-go {
    Lando Norris's site. Without motion it is a grid. With motion
    (.is-live) script.js pins the stage and slides the track right to left:
    small grey items (.gal-item--far) drift slower, as if further away, and
-   faint contour lines fade in behind.
+   a huge outlined word slides slowest of all behind them. Pale lilac, so
+   the white certificates stand out.
    -------------------------------------------------------------------------- */
 .section.certifications {
   position: relative;
+  max-width: none;
+  padding: clamp(80px, 11vw, 150px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  background: var(--brand-50);
 }
 
-.gal-contours {
+.gal-word {
   display: none;
 }
 
@@ -2391,22 +2442,24 @@ a.works-card:focus-visible .works-go {
   overflow: hidden;
 }
 
-.certifications.is-live .gal-contours {
+/* the big word: just an outline, faint, centred on the screen's height */
+.certifications.is-live .gal-word {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 4vw;
   display: block;
-  width: 300vw;
-  height: 100%;
-  opacity: 0;
-  fill: none;
-  stroke: #cfc3e6;
-  stroke-width: 1.2;
-  will-change: transform, opacity;
-}
-
-.gal-contours path {
-  vector-effect: non-scaling-stroke;
+  translate: 0 -50%;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(101, 62, 155, 0.16);
+  font-family: var(--font-display);
+  font-size: 40svh;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
 }
 
 .certifications.is-live .gal-list {
@@ -2691,7 +2744,6 @@ a.works-card:focus-visible .works-go {
     max-width: 460px;
   }
 
-  .skill-grid,
   .offer-grid,
   .steps,
   .contact-paths,
