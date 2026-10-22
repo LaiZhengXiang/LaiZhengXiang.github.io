@@ -770,6 +770,58 @@ document.addEventListener('DOMContentLoaded', () => {
     aboutDim.style.opacity = dim;
   }
 
+  // ---- Certifications: the scattered gallery slides right to left, one
+  // pixel per pixel scrolled; far items move slower and meet their spot
+  // halfway through, and the contour lines drift slowest of all
+  const gallery = document.getElementById('certifications');
+  const galItems = gallery
+    ? Array.from(gallery.querySelectorAll('.gal-intro, .gal-item')).map((el) => ({
+      el,
+      speed: el.classList.contains('gal-item--far') ? 0.75 : 1,
+    }))
+    : [];
+  const galLines = gallery ? gallery.querySelector('.gal-contours') : null;
+  const GAL_LINES = 0.3; // speed of the contour lines
+  const GAL_HOLD = 0.2;  // screens to rest on the last item
+  let galTravel = 0;
+  let galNow = -1;
+
+  function setupGallery(live) {
+    gallery.classList.toggle('is-live', live);
+    galNow = -1;
+    if (!live) {
+      galTravel = 0;
+      gallery.style.height = '';
+      galItems.forEach(({ el }) => { el.style.transform = ''; });
+      if (galLines) galLines.removeAttribute('style');
+      return;
+    }
+    // slide until the last near item is in, with a margin on the right
+    let right = 0;
+    galItems.forEach(({ el, speed }) => {
+      if (speed === 1) right = Math.max(right, el.offsetLeft + el.offsetWidth);
+    });
+    galTravel = Math.max(0, right + window.innerWidth * 0.06 - window.innerWidth);
+    gallery.style.height = `calc(${(1 + GAL_HOLD) * 100}svh + ${Math.round(galTravel)}px)`;
+  }
+
+  function renderGallery() {
+    const r = gallery.getBoundingClientRect();
+    if (!inView(r)) return;
+    const scrolled = pinProgress(r) * (r.height - window.innerHeight);
+    const t = clamp01(scrolled / galTravel);
+    if (Math.abs(t - galNow) < 0.0005) return;
+    galNow = t;
+    galItems.forEach(({ el, speed }) => {
+      const x = -t * galTravel * speed - 0.5 * galTravel * (1 - speed);
+      el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    });
+    if (galLines) {
+      galLines.style.transform = `translate3d(${(-t * galTravel * GAL_LINES).toFixed(1)}px, 0, 0)`;
+      galLines.style.opacity = clamp01(t * 3).toFixed(3);
+    }
+  }
+
   // switch the pinned modes on (motion allowed) or off, and measure
   let storyLive = false;
   function setupStory() {
@@ -799,6 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (portfolio && works.length) setupWorks(live);
     if (about && aboutDim && journey) setupAbout(live);
+    if (gallery && galItems.length) setupGallery(live);
   }
 
   function renderStory() {
@@ -807,6 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (journey && chapters.length) renderJourney();
     if (about && aboutDim && journey) renderAbout();
     if (wheel) renderWorks();
+    if (galTravel) renderGallery();
   }
 
   // =========================================================================

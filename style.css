@@ -2279,35 +2279,163 @@ a.works-card:focus-visible .works-go {
     8px 2px 22px rgba(82, 164, 251, 0.45);
 }
 
-/* Cards: certifications */
-.post-list {
+/* --------------------------------------------------------------------------
+   Certifications: a scattered gallery of certificates and moments, after
+   Lando Norris's site. Without motion it is a grid. With motion
+   (.is-live) script.js pins the stage and slides the track right to left:
+   small grey items (.gal-item--far) drift slower, as if further away, and
+   faint contour lines fade in behind.
+   -------------------------------------------------------------------------- */
+.section.certifications {
+  position: relative;
+}
+
+.gal-contours {
+  display: none;
+}
+
+.gal-intro {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+/* sized to fit beside the first certificate */
+.certifications.is-live .gal-intro .section-title {
+  font-size: clamp(2.4rem, 3.6vw, 4rem);
+}
+
+.gal-lead {
+  max-width: 32ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.gal-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+  gap: clamp(28px, 4vw, 48px) clamp(16px, 2vw, 28px);
+  list-style: none;
 }
 
-.post {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  justify-content: space-between;
-  min-height: 220px;
-  padding: 24px;
-  border-radius: var(--radius-panel);
-  background: var(--brand-50);
-}
-
-.post-meta {
-  color: var(--brand-dark);
-  font-size: 0.9rem;
-}
-
-.post-title {
+.gal-item figure {
   margin: 0;
-  font-size: 1.3rem;
+}
+
+.gal-cap {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gal-media {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 20px 44px -24px rgba(43, 27, 70, 0.4);
+}
+
+.gal-media--cert {
+  aspect-ratio: 420 / 300;
+}
+
+.gal-media--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.gal-media--square {
+  aspect-ratio: 1;
+}
+
+.gal-media > svg,
+.gal-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gal-title {
+  margin-top: 10px;
+  font-size: 0.95rem;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+/* far away: grey and faded, until you point at it */
+.gal-item--far .gal-media {
+  opacity: 0.7;
+  filter: grayscale(1);
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+.gal-item--far:hover .gal-media {
+  opacity: 1;
+  filter: none;
+}
+
+/* ---- the sliding gallery (motion on) */
+.section.certifications.is-live {
+  max-width: none;
+  padding: 0;
+}
+
+.certifications.is-live .gal-stage {
+  --u: 1vw; /* one --x / --w step */
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.certifications.is-live .gal-contours {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 300vw;
+  height: 100%;
+  opacity: 0;
+  fill: none;
+  stroke: #cfc3e6;
+  stroke-width: 1.2;
+  will-change: transform, opacity;
+}
+
+.gal-contours path {
+  vector-effect: non-scaling-stroke;
+}
+
+.certifications.is-live .gal-list {
+  display: block;
+}
+
+.certifications.is-live .gal-intro,
+.certifications.is-live .gal-item {
+  position: absolute;
+  top: calc(var(--y) * 1svh);
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+  will-change: transform;
+}
+
+.certifications.is-live .gal-item--near {
+  z-index: 2;
+}
+
+.certifications.is-live .gal-item--far {
+  z-index: 1;
+}
+
+@media (max-width: 700px) {
+  /* phones: everything twice as big, so the gallery runs longer */
+  .certifications.is-live .gal-stage {
+    --u: 2.2vw;
+  }
 }
 
 /* Learning now (inside Skills): three short columns */
@@ -2567,7 +2695,7 @@ a.works-card:focus-visible .works-go {
   .offer-grid,
   .steps,
   .contact-paths,
-  .post-list,
+  .gal-list,
   .now-list,
   .bento {
     grid-template-columns: 1fr;
@@ -2595,11 +2723,6 @@ a.works-card:focus-visible .works-go {
     min-height: 180px;
   }
 
-
-  .post {
-    min-height: 0;
-    gap: 24px;
-  }
 
   .stats-list {
     grid-template-columns: repeat(2, 1fr);
