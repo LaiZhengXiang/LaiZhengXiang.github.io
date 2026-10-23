@@ -929,11 +929,18 @@ button {
   mask-image: none;
 }
 
+/* the links stay on one row while the window widens (wrapping them at
+   the start, while it is still narrow, made it jump tall for a moment).
+   Only if they still don't fit once it is fully open does script.js add
+   .is-wrapped and let them take a second row. */
 .glass-nav.is-open .glass-nav-track {
-  flex-wrap: wrap;
   justify-content: center;
   width: auto;
   transform: none !important; /* overrides the glide set by script.js */
+}
+
+.glass-nav.is-open.is-wrapped .glass-nav-track {
+  flex-wrap: wrap;
 }
 
 .glass-nav.is-open .glass-nav-more {

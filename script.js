@@ -410,16 +410,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const room = 2 * Math.min(centre - name.right, call.left - centre) - 24;
     glassNav.style.setProperty('--nav-collapsed', `${Math.min(full, roomy)}px`);
     glassNav.style.setProperty('--nav-open', `${Math.min(full, room)}px`);
+    navNeedsWrap = full > room; // too many links for one row, even fully open
     glassNav.style.setProperty('--nav-height', `${navWindow.offsetHeight}px`);
     glassNav.classList.toggle('is-open', wasOpen);
     placePill();
     glideNav();
   }
 
+  let navNeedsWrap = false;
+
   function setNavOpen(open) {
     if (glassNav.classList.contains('is-open') === open) return;
     glassNav.classList.toggle('is-open', open);
-    if (!open) glideNav();
+    if (!open) {
+      glassNav.classList.remove('is-wrapped');
+      glideNav();
+    }
   }
 
   if (glassNav && navTrack) {
@@ -430,6 +436,11 @@ document.addEventListener('DOMContentLoaded', () => {
     glassNav.addEventListener('focusin', () => setNavOpen(true));
     glassNav.addEventListener('focusout', (event) => {
       if (!glassNav.contains(event.relatedTarget) && !glassNav.matches(':hover')) setNavOpen(false);
+    });
+    // only once it has finished widening may the links wrap to a second row
+    navWindow.addEventListener('transitionend', (event) => {
+      if (event.propertyName !== 'width') return;
+      glassNav.classList.toggle('is-wrapped', navNeedsWrap && glassNav.classList.contains('is-open'));
     });
     // links move while it opens and closes: keep the highlight under its link
     if ('ResizeObserver' in window) new ResizeObserver(placePill).observe(navTrack);
