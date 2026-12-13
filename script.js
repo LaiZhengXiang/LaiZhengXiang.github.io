@@ -17,7 +17,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const EMAIL = 'zhengxiang.dev@example.com';
+  const EMAIL = 'laizhengxiang5439@gmail.com';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
