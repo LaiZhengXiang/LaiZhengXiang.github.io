@@ -1149,6 +1149,7 @@ button {
   height: auto;
   aspect-ratio: 399 / 501;
   object-fit: cover;
+  object-position: 50% 20%;   /* keep the face in view when the box crops the photo */
   border-radius: var(--radius-panel);
   background: var(--panel);
   filter: grayscale(1);
@@ -2972,3 +2973,6 @@ a.works-card:focus-visible .works-go {
     transition: none !important;
   }
 }
+
+/* A section switched off with the hidden attribute stays off, even where .section sets a display */
+.section[hidden] { display: none !important; }
